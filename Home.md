@@ -9,12 +9,20 @@ Install environment
 3. python -m venv .venv
 4. .venv\Script\activate
 5. pip install flask
+
+
+Verifier l'installation : 
+
+    python -c "import flask; print(flask.__version__)"
+
+
+
 6. pip freeze > requirements.txt
 7. code .
 
-Pour verifier l'installation : 
+Verifier que VSCode travaille dans l'environement virtuel
 
-    python -c "import flask; print(flask.__version__)"
+    sinon Ctrl+Shift+P > select interpreter
 
 
 Tuto
