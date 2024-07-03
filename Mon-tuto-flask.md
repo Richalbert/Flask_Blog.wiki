@@ -161,3 +161,9 @@ test 3 : creation d'un modele de base
 ```
 
 et on lance le serveur : `flask --app app run`
+
+
+Etape 4 : mettre en place une BDD
+---------------------------------
+
+[TODO](https://python.developpez.com/tutoriel/intro-flask-python3/#LVI)
