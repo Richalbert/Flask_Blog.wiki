@@ -194,7 +194,7 @@ CREATE TABLE posts (
 
 
 ```python
-# init.py
+# init_db.py
 
 import sqlite3
 
