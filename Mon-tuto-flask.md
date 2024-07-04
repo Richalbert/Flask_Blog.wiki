@@ -324,3 +324,15 @@ def post(post_id):
 ```
 
 - _<int:post_id>_ indiquer que la partie après la barre oblique (/) est un entier
+
+```html
+<!-- templates/post.html -->
+
+{% extend 'base.html' %}
+
+{% block content %}
+    <h2>{% block title %} {{ post['title'] }} {% endblock %}</h2>
+    <span class="badge badge-primary">{{ post['created'] }}</span>
+    <p>{{ post['content']</p>
+{% endblock %}
+```
