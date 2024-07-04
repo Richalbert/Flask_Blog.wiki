@@ -33,8 +33,7 @@ def hello():
     return '<h1>Hello world</h1>'
 ```
 
-### Lancement du serveur : 
-`flask --app hello run`
+- Lancement du serveur : `flask --app hello run`
 
 
 
@@ -56,7 +55,8 @@ app = Flask(__name__)
 def index():
     return render_template('index.html')
 ```
-### _render_template('index.html')_ fait reference au fichier situe dans _templates_
+
+- _render_template('index.html')_ fait reference au fichier situe dans _templates_
 
 ```html
 <!-- templates/index.html -->
@@ -71,7 +71,7 @@ def index():
     </body>
 </html>
 ```
-lancement du serveur : `flask -app app run`
+- lancement du serveur : `flask -app app run`
 
 
 test 2 : static/css
@@ -102,7 +102,8 @@ h1 {
     </body>
 </html>
 ```
-et on lance le serveur pour tester : `flask --app app run`
+
+- lancement du serveur : `flask -app app run`
 
 
 
@@ -165,7 +166,7 @@ test 3 : creation d'un modele de base
 
 ```
 
-et on lance le serveur : `flask --app app run`
+- lancement du serveur : `flask -app app run`
 
 
 Etape 4 : mettre en place une BDD
@@ -218,7 +219,7 @@ connection.commit()
 connection.close()
 ```
 
-si on lance le serveur le programme cree le fichier _database.sql_
+- si on lance le serveur le programme cree le fichier _database.sql_
 
 
 Etape 5 : recuperation et affichage des articles
