@@ -340,3 +340,25 @@ def post(post_id):
 A partir de maintenant les articles sont accessibles au urls 
 - 127.0.0.1:5000/1
 - 127.0.0.1:5000/2
+
+
+### renvoi a la bonne page
+
+```html
+<!-- templates/index.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Welcome to {% block title %} Flask Blog {% endblock %}</h1>
+
+    {% for post in posts %}
+        <a href="{{ url_for('post', pos_id=post['id']) }}"><h2>{{ post['title'] }}</h2></a>
+        <span class="badge badge-primary">{{ post['created'] }}</span>
+        <hr>
+    {% endfor %}
+{% endblock %}
+```
+
+- _{{ url_for('post', pos_id=post['id']) }}_ 
+> - _url_for(fct, arg)_ cree une fonction fct auquel on passe arg
