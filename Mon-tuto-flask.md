@@ -1,11 +1,17 @@
-[src](https://python.developpez.com/tutoriel/intro-flask-python3/#LI)
+Le tuto de developpez.com: [ma src en francais](https://python.developpez.com/tutoriel/intro-flask-python3/#LI)
 
 Etape 1 : Creation de l'environnement de developpement Python
 =============================================================
 
+- Creer un repertoire (sur le bureau)
+- Se plcer dedans
+- lancer un Terminal (depuis ce repertoire)
+
 `python -m venv .venv`
 
 `.\.venv\Scripts\activate`
+
+`python -m pip install --upgrade pip`
 
 `pip install flask`
 
@@ -49,6 +55,7 @@ app = Flask(__name__)
 def index():
     return render_template('index.html')
 ```
+### _render_template('index.html')_ fait reference au fichier situe dans _templates_
 
 ```html
 <!-- templates/index.html -->
@@ -73,7 +80,7 @@ test 2 : static/css
 /*static/css/style.css*/
 
 h1 {
-    border: 2px #eee solid;
+    border: 5px #aaa solid;
     color: brown;
     text-align: center;
     padding: 10px;
@@ -143,19 +150,16 @@ test 3 : creation d'un modele de base
 </html>
 ```
 - **{% block title %}** partie qui sera remplace
-- **url_for('index')** cree une url / une route vers la fonction index()
+- **url_for('index')** cree une url (une route) vers la fonction index()
 - **{% block content %} partie qui sera remplace
 
 ```html
-
-
-
 <!-- templates/index.html -->
 
 {% extends 'base.html' %}
 
 {% block content %}
-    <h1>{% block title %} Welcome to FlaskBlog {% endblock %}</h1>
+    <h1>Welcome to {% block title %} Flask Blog {% endblock %}</h1>
 {% endblock %}
 
 ```
@@ -166,4 +170,56 @@ et on lance le serveur : `flask --app app run`
 Etape 4 : mettre en place une BDD
 ---------------------------------
 
-[TODO](https://python.developpez.com/tutoriel/intro-flask-python3/#LVI)
+### creation de la table des articles
+
+```sql
+-- schema.sql
+
+DROP TABLE IF EXISTS posts;
+
+CREATE TABLE posts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,                   -- la cle primaire
+    created TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,   -- l'heure de creation
+    title TEXT NOT NULL,                                    -- titre
+    content TEXT NOT NULL                                   -- contenu
+);
+```
+
+### creation de la base de donnees
+
+
+
+```python
+# init.py
+
+import sqlite3
+
+# creation du fichier de bdd
+connection = sqlite3.connect('database.db')
+
+# ouverture du fichier et execution de son contenu
+with open('schema.sql') as f:
+    connection.executescript(f.read())
+
+# l'objet cursor permet l'utilisation de la methode execute() du sql
+cur = connection.cursor()
+
+cur.execute("INSERT INTO posts (title, content) VALUES (?, ?)",
+            ('First Post', 'Content for the first post')
+            )
+
+cur.execute("INSERT INTO posts (title, content) VALUES (?, ?)",
+            ('Second Post', 'Content for the second post')
+            )
+
+# validation et fermeture de la connexion
+connection.commit()
+connection.close()
+```
+
+si on lance le serveur le programme cree le fichier _database.sql_
+
+
+Etape 5 : recuperation et affichage des articles
+------------------------------------------------
+
