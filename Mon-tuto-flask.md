@@ -362,3 +362,12 @@ A partir de maintenant les articles sont accessibles au urls
 
 - _{{ url_for('post', post_id=post['id']) }}_ 
 > - _url_for(fct, arg)_ renvoi a la fonction _fct_ auquel on passe _arg_
+
+Les liens fonctionnent comme prevu
+
+Etape 7 : Modifier les articles
+===============================
+
+[todo](https://python.developpez.com/tutoriel/intro-flask-python3/#LIX)
+
+
