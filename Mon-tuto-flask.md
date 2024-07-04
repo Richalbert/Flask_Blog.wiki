@@ -360,5 +360,5 @@ A partir de maintenant les articles sont accessibles au urls
 {% endblock %}
 ```
 
-- _{{ url_for('post', pos_id=post['id']) }}_ 
+- _{{ url_for('post', post_id=post['id']) }}_ 
 > - _url_for(fct, arg)_ renvoi a la fonction _fct_ auquel on passe _arg_
