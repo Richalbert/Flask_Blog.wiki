@@ -261,7 +261,7 @@ def index():
         <a href="#"><h2>{{ post['title'] }}</h2></a>
         <span class="badge badge-primary">{{ post['created'] }}</span>
         <hr>
-    {% endblock %}
+    {% endfor %}
 {% endblock %}
 
 ```
