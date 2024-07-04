@@ -41,8 +41,8 @@ def hello():
 Etape 3 : Les modeles
 =====================
 
-test 1 : templates/index.html et render_template()
---------------------------------------------------
+test 1 : render_template() va chercher le fichier dans le repertoire templates
+------------------------------------------------------------------------------
 
 ```python
 # app.py 
