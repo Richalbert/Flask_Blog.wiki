@@ -221,7 +221,7 @@ connection.commit()
 connection.close()
 ```
 
-- si on lance le serveur le programme cree le fichier _database.sql_
+- `python init_db.py` si on lance le serveur le programme cree le fichier _database.sql_
 
 
 Etape 5 : recuperation et affichage des articles
