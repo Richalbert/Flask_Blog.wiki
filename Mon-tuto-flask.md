@@ -328,7 +328,7 @@ def post(post_id):
 ```html
 <!-- templates/post.html -->
 
-{% extend 'base.html' %}
+{% extends 'base.html' %}
 
 {% block content %}
     <h2>{% block title %} {{ post['title'] }} {% endblock %}</h2>
