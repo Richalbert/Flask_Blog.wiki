@@ -323,3 +323,4 @@ def post(post_id):
     return render_template('post.html', post=post)
 ```
 
+- _<int:post_id>_ indiquer que la partie après la barre oblique (/) est un entier
