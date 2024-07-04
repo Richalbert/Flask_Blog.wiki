@@ -361,4 +361,4 @@ A partir de maintenant les articles sont accessibles au urls
 ```
 
 - _{{ url_for('post', pos_id=post['id']) }}_ 
-> - _url_for(fct, arg)_ fait le lien avec la fonction _fct_ auquel on passe _arg_
+> - _url_for(fct, arg)_ renvoi a la fonction _fct_ auquel on passe _arg_
