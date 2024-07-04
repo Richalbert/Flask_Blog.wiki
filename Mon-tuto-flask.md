@@ -336,3 +336,7 @@ def post(post_id):
     <p>{{ post['content'] }}</p>
 {% endblock %}
 ```
+
+A partir de maintenant les articles sont accessibles au urls 
+- 127.0.0.1:5000/1
+- 127.0.0.1:5000/2
