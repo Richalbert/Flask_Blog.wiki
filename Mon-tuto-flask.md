@@ -223,3 +223,47 @@ si on lance le serveur le programme cree le fichier _database.sql_
 Etape 5 : recuperation et affichage des articles
 ------------------------------------------------
 
+```python
+# app.py 
+
+import sqlite3
+from flask import Flask, 
+
+''' cette fonction ouvre une connexion au fichier de la bdd,
+    definit ensuite l'attribut row_factory a sqllite3,
+    ce qui permettra d'acceder aux colonnes par leur nom'''
+def get_db_connection():
+    conn = sqlite3.connect('database.db')
+    conn.row_factory = sqlite3.Row  
+    return conn
+
+app = Flask(__name__)
+
+''' cette fonction ouvre une connexion a la bdd,
+    execute() une requete SQL sur la table posts
+    fetchall() recupere toutes les lignes de la requete'''
+@app.route('/')
+def index():
+    conn = get_db_connection()
+    posts = conn.execute('SELECT * FROM posts').fetchall()
+    conn.close()
+```
+
+```html
+<!-- templates/index.html -->
+
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Welcome to {% block title %} Flask Blog {% endblock %}</h1>
+
+    {% for post in posts %}
+        <a href="#"><h2>{{ post['title'] }}</h2></a>
+        <span class="badge badge-primary">{{ post['created']</span>
+        <hr>
+    {% endblock %}
+{% endblock %}
+
+```
+
+- _{% for post in posts %}...{% endfor %}_ boucle Jinja similaire à une boucle _for_ en Python,
