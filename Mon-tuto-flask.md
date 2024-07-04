@@ -227,7 +227,7 @@ Etape 5 : recuperation et affichage des articles
 # app.py 
 
 import sqlite3
-from flask import Flask, 
+from flask import Flask, render_template
 
 ''' cette fonction ouvre une connexion au fichier de la bdd,
     definit ensuite l'attribut row_factory a sqllite3,
