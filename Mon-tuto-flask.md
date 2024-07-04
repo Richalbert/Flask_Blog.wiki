@@ -33,10 +33,11 @@ def hello():
     return '<h1>Hello world</h1>'
 ```
 
-Lancement du serveur
---------------------
-
+### Lancement du serveur : 
 `flask --app hello run`
+
+
+
 
 Etape 3 : Les modeles
 =====================
