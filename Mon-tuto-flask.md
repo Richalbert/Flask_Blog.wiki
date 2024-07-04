@@ -297,7 +297,7 @@ def get_post(post_id):
     post = conn.execute('SELECT * FROM posts WHERE id = ?', (post_id,)).fetchone()
     conn.close()
 
-    if post is NONE:
+    if post is None:
         abort(404)
 
     return post 
